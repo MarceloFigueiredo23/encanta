@@ -177,6 +177,17 @@
     .plan ul li { font-size: 0.92rem; color: var(--muted); padding: 0.25rem 0 0.25rem 1rem; position: relative; }
     .plan ul li::before { content: "·"; position: absolute; left: 0; color: #fff; font-weight: 700; }
 
+    #investimento { justify-content: flex-start; padding-top: clamp(2rem, 3.5vh, 2.75rem); }
+    #investimento .inner {
+      max-height: calc(100vh - 5rem);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.35) transparent;
+    }
+    #investimento .plans { margin-top: 0.85rem; }
+    #investimento .plan { padding: 1.1rem 1.2rem; }
+    #investimento .plan-price { font-size: clamp(1.85rem, 3.5vh, 2.15rem); }
+
     .cta-box {
       margin-top: 1.15rem; padding: 1.15rem 1.3rem; border-radius: 16px;
       border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.14);
@@ -474,6 +485,12 @@
     navLinks.forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); goTo(Number(a.dataset.slide)); }));
 
     document.addEventListener("wheel", (e) => {
+      const investInner = document.querySelector("#investimento .inner");
+      if (current === TOTAL && investInner && investInner.scrollHeight > investInner.clientHeight + 2) {
+        const atTop = investInner.scrollTop <= 0;
+        const atBottom = investInner.scrollTop + investInner.clientHeight >= investInner.scrollHeight - 2;
+        if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) return;
+      }
       if (Math.abs(e.deltaY) < 20) return;
       e.preventDefault();
       goTo(current + (e.deltaY > 0 ? 1 : -1), e.deltaY > 0 ? "forward" : "back");
